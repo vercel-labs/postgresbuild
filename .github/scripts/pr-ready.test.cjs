@@ -26,7 +26,7 @@ function fixture(eventName = 'workflow_run') {
         run_attempt: 1, status: 'completed', conclusion: 'success' }],
     ])),
     refs: new Map(), refWrites: [], additions: [], removals: [], messages: [],
-    reads: 0, runReads: 0, onJobs: () => {}, onRuns: () => {},
+    associated: true, headLookups: [], reads: 0, runReads: 0, onJobs: () => {}, onRuns: () => {},
   };
   const github = {
     rest: {
@@ -68,10 +68,16 @@ function fixture(eventName = 'workflow_run') {
       },
     },
   };
+  github.rest.pulls.list = () => {};
   github.paginate = async (method, args) => {
     assert.equal(args.per_page, 100);
     if (method === github.rest.repos.listPullRequestsAssociatedWithCommit) {
-      return [{ number: state.pr.number }];
+      return state.associated ? [{ number: state.pr.number }] : [];
+    }
+    if (method === github.rest.pulls.list) {
+      assert.equal(args.state, 'all');
+      state.headLookups.push(args.head);
+      return args.head === 'fork:update' ? [structuredClone(state.pr)] : [];
     }
     if (method === github.rest.actions.listWorkflowRuns) {
       assert.equal(args.event, 'pull_request');
@@ -101,14 +107,13 @@ function fixture(eventName = 'workflow_run') {
     payload: {
       repository: { default_branch: 'main' }, action: 'completed',
       workflow_run: { id: 100, event: 'pull_request', head_sha: SHA },
-      number: 18, pull_request: { head: { sha: SHA } },
       inputs: { pr_number: '18', head_sha: SHA },
     },
   };
   return { state, github, context, core: { info: value => state.messages.push(value) } };
 }
 
-for (const eventName of ['workflow_run', 'pull_request_target', 'workflow_dispatch']) {
+for (const eventName of ['workflow_run', 'workflow_dispatch']) {
   test(eventName + ' labels and signals a ready PR', async () => {
     const f = fixture(eventName);
     assert.deepEqual(await gate(f), [{ number: 18, sha: SHA }]);
@@ -126,6 +131,33 @@ test('a PR from a fork main branch receives completion updates', async () => {
   f.state.pr.head = { sha: SHA, ref: 'main', repo: { id: 999 } };
   f.context.payload.workflow_run.head_branch = 'main';
   assert.deepEqual(await gate(f), [{ number: 18, sha: SHA }]);
+});
+
+test('a PR events completion finds a closed PR by head branch and clears it', async () => {
+  const f = fixture();
+  await gate(f);
+  f.state.pr.state = 'closed';
+  f.state.associated = false;
+  Object.assign(f.context.payload.workflow_run, {
+    id: 300, head_branch: 'update', head_repository: { owner: { login: 'fork' } },
+  });
+  assert.deepEqual(await gate(f), []);
+  assert.deepEqual(f.state.headLookups, ['fork:update']);
+  assert.equal(f.state.removals.length, 1);
+  assert.equal(f.state.refs.size, 0);
+});
+
+test('head lookups ignore PRs whose head moved and deduplicate', async () => {
+  const f = fixture();
+  Object.assign(f.context.payload.workflow_run, {
+    head_branch: 'update', head_repository: { owner: { login: 'fork' } },
+  });
+  assert.deepEqual(await gate(f), [{ number: 18, sha: SHA }]);
+  assert.equal(f.state.reads, 2);
+  f.state.associated = false;
+  f.state.pr.head.sha = OTHER_SHA;
+  assert.deepEqual(await gate(f), []);
+  assert.equal(f.state.reads, 2);
 });
 
 for (const action of ['requested', 'in_progress']) {
