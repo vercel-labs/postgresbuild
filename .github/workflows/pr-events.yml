@@ -1,0 +1,16 @@
+name: PR events
+
+# Wakes the PR readiness gate through workflow_run when a PR changes state.
+# Runs unprivileged with no checkout; the gate reads only the run's metadata.
+on:
+  pull_request:
+    types: [synchronize, ready_for_review, converted_to_draft, reopened, closed, edited]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo "PR state changed; the readiness gate reconciles on completion."

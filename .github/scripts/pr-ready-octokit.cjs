@@ -40,6 +40,11 @@ module.exports = async function testOctokit(Octokit) {
         };
         if (path === root + '/pulls/18') return json(pr);
         if (path === root + '/commits/' + sha + '/pulls') return json([pr]);
+        if (path === root + '/pulls') {
+          assert.equal(url.searchParams.get('state'), 'all');
+          assert.equal(url.searchParams.get('head'), 'fork:main');
+          return json([pr, { ...pr, number: 17, head: { ...pr.head, sha: 'c'.repeat(40) } }]);
+        }
         const workflows = path.match(/\/actions\/workflows\/(ci\.yml|postgresbuild\.yml)\/runs$/);
         if (workflows) {
           assert.equal(url.searchParams.get('head_sha'), sha);
@@ -116,7 +121,8 @@ module.exports = async function testOctokit(Octokit) {
       eventName, payload: {
         action: 'completed',
         repository: { default_branch: 'main' },
-        workflow_run: { id: 100, event: 'pull_request', head_sha: sha, head_branch: 'main' },
+        workflow_run: { id: 100, event: 'pull_request', head_sha: sha, head_branch: 'main',
+          head_repository: { owner: { login: 'fork' } } },
         inputs: { pr_number: '18', head_sha: sha },
       },
     };

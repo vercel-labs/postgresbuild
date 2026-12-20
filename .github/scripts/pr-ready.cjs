@@ -22,9 +22,6 @@ async function candidates(github, context) {
   if (context.eventName === 'workflow_dispatch') {
     return [identity(event.inputs.pr_number, event.inputs.head_sha)];
   }
-  if (context.eventName === 'pull_request_target') {
-    return [identity(event.number, event.pull_request.head.sha)];
-  }
   if (event.action !== 'completed' || event.workflow_run?.event !== 'pull_request') {
     return [];
   }
@@ -36,7 +33,19 @@ async function candidates(github, context) {
     github.rest.repos.listPullRequestsAssociatedWithCommit,
     { ...context.repo, commit_sha: sha, per_page: 100 },
   );
-  return pulls.map(pr => identity(pr.number, sha));
+  // That endpoint omits closed, unmerged PRs. Find them by head branch so a
+  // close still clears the label and signal refs. Only GitHub-set run metadata
+  // is used, and readiness re-reads every PR before acting.
+  const owner = event.workflow_run.head_repository?.owner?.login;
+  const branch = event.workflow_run.head_branch;
+  if (owner && branch) {
+    const byHead = await github.paginate(github.rest.pulls.list, {
+      ...context.repo, state: 'all', head: `${owner}:${branch}`, per_page: 100,
+    });
+    pulls.push(...byHead.filter(pr => pr.head.sha === sha));
+  }
+  const numbers = [...new Set(pulls.map(pr => pr.number))];
+  return numbers.map(number => identity(number, sha));
 }
 
 function current(pr, context, sha) {
