@@ -72,7 +72,7 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
         ">=14,<20": [
             f"{Gettext.ident} (==0.26)",
             f"{ICU.ident} (==78.3)",
-            f"{Kerberos.ident} (==1.22.3)",
+            f"{Kerberos.ident} (==1.22.5)",
             f"{LibXML2.ident} (==2.15.4)",
             f"{LibXSLT.ident} (==1.1.45)",
             f"{LZ4.ident} (==1.11.1)",
@@ -91,7 +91,7 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
             "perl",
             f"{Gettext.aliases[0]} (==0.26)",
             f"{ICU.aliases[0]} (==78.3)",
-            f"{Kerberos.aliases[0]} (==1.22.3)",
+            f"{Kerberos.aliases[0]} (==1.22.5)",
             f"{LibXML2.aliases[0]} (==2.15.4)",
             f"{LibXSLT.aliases[0]} (==1.1.45)",
             f"{LZ4.aliases[0]} (==1.11.1)",
