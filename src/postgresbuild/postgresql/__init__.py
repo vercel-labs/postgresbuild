@@ -70,7 +70,7 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
 
     artifact_requirements: ClassVar[packages.RequirementsSpec] = {
         ">=15,<20": [
-            f"{Gettext.ident} (==0.26)",
+            f"{Gettext.ident} (==1.0)",
             f"{ICU.ident} (==78.3)",
             f"{Kerberos.ident} (==1.22.5)",
             f"{LibXML2.ident} (==2.15.4)",
@@ -89,7 +89,7 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
             "bison",
             "flex",
             "perl",
-            f"{Gettext.aliases[0]} (==0.26)",
+            f"{Gettext.aliases[0]} (==1.0)",
             f"{ICU.aliases[0]} (==78.3)",
             f"{Kerberos.aliases[0]} (==1.22.5)",
             f"{LibXML2.aliases[0]} (==2.15.4)",
