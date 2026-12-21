@@ -69,7 +69,7 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
         return tuple(sorted(releases, key=Version))
 
     artifact_requirements: ClassVar[packages.RequirementsSpec] = {
-        ">=14,<20": [
+        ">=15,<20": [
             f"{Gettext.ident} (==0.26)",
             f"{ICU.ident} (==78.3)",
             f"{Kerberos.ident} (==1.22.5)",
@@ -85,7 +85,7 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
         ]
     }
     artifact_build_requirements: ClassVar[packages.RequirementsSpec] = {
-        ">=14,<20": [
+        ">=15,<20": [
             "bison",
             "flex",
             "perl",
@@ -153,21 +153,14 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
                 )
             )
         initdb_args = " ".join(initdb_options)
-        # Before PostgreSQL 15, pg_regress converts input/ and output/
-        # templates into the input directory.
-        regress_output = (
-            "$regress" if major < 15 else "$work/results/src/test/regress"
-        )
         regress_options = [
             "--inputdir=$regress",
-            f"--outputdir={regress_output}",
+            "--outputdir=$work/results/src/test/regress",
             "--bindir=$root/bin",
             "--dlpath=$regress",
             "--max-concurrent-tests=20",
             "--schedule=$regress/parallel_schedule",
         ]
-        if major < 15:
-            regress_options.append("--make-testtablespace-dir")
         regress_args = " \\\n                ".join(
             f'"{option}"' for option in regress_options
         )
