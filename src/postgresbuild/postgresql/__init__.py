@@ -69,15 +69,15 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
         return tuple(sorted(releases, key=Version))
 
     artifact_requirements: ClassVar[packages.RequirementsSpec] = {
-        ">=14,<20": [
-            f"{Gettext.ident} (==0.26)",
-            f"{ICU.ident} (==78.3)",
-            f"{Kerberos.ident} (==1.22.3)",
+        ">=15,<20": [
+            f"{Gettext.ident} (==1.0)",
+            f"{ICU.ident} (==79.1)",
+            f"{Kerberos.ident} (==1.22.5)",
             f"{LibXML2.ident} (==2.15.4)",
             f"{LibXSLT.ident} (==1.1.45)",
             f"{LZ4.ident} (==1.11.1)",
             f"{OpenLDAP.ident} (==2.6.16)",
-            f"{OpenSSL.ident} (==3.5.7)",
+            f"{OpenSSL.ident} (==3.5.10)",
             f"{Readline.ident} (==8.3)",
             f"{UUID.ident} (==2.42.4)",
             f"{Zlib.ident} (==1.4)",
@@ -85,18 +85,18 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
         ]
     }
     artifact_build_requirements: ClassVar[packages.RequirementsSpec] = {
-        ">=14,<20": [
+        ">=15,<20": [
             "bison",
             "flex",
             "perl",
-            f"{Gettext.aliases[0]} (==0.26)",
-            f"{ICU.aliases[0]} (==78.3)",
-            f"{Kerberos.aliases[0]} (==1.22.3)",
+            f"{Gettext.aliases[0]} (==1.0)",
+            f"{ICU.aliases[0]} (==79.1)",
+            f"{Kerberos.aliases[0]} (==1.22.5)",
             f"{LibXML2.aliases[0]} (==2.15.4)",
             f"{LibXSLT.aliases[0]} (==1.1.45)",
             f"{LZ4.aliases[0]} (==1.11.1)",
             f"{OpenLDAP.aliases[0]} (==2.6.16)",
-            f"{OpenSSL.aliases[0]} (==3.5.7)",
+            f"{OpenSSL.aliases[0]} (==3.5.10)",
             f"{Readline.aliases[0]} (==8.3)",
             f"{UUID.aliases[0]} (==2.42.4)",
             f"{Zlib.aliases[0]} (==1.4)",
@@ -153,21 +153,14 @@ class PostgreSQL(UpdateableBundledCAutoconfPackage):
                 )
             )
         initdb_args = " ".join(initdb_options)
-        # Before PostgreSQL 15, pg_regress converts input/ and output/
-        # templates into the input directory.
-        regress_output = (
-            "$regress" if major < 15 else "$work/results/src/test/regress"
-        )
         regress_options = [
             "--inputdir=$regress",
-            f"--outputdir={regress_output}",
+            "--outputdir=$work/results/src/test/regress",
             "--bindir=$root/bin",
             "--dlpath=$regress",
             "--max-concurrent-tests=20",
             "--schedule=$regress/parallel_schedule",
         ]
-        if major < 15:
-            regress_options.append("--make-testtablespace-dir")
         regress_args = " \\\n                ".join(
             f'"{option}"' for option in regress_options
         )

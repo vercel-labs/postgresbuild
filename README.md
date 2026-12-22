@@ -111,9 +111,6 @@ cd "$regress" && ./pg_regress --inputdir=. --dlpath=. \
     --schedule=parallel_schedule
 ```
 
-PostgreSQL 14 also needs `--make-testtablespace-dir`, and writes converted
-input and output templates into `--inputdir`.
-
 Snapshot publication uses a protected GitHub `release` environment. Configure
 that environment with required reviewers, and configure the deployed index
 service with `PUBLICATION_REPOSITORY=owner/repository` and `BLOB_STORE_ID`.

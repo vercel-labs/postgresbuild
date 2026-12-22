@@ -71,7 +71,7 @@ class ProjectLayoutTests(unittest.TestCase):
     def test_kerberos_prefers_verified_mirror_before_canonical_source(
         self,
     ) -> None:
-        release = Kerberos.registered_release("1.22.3")
+        release = Kerberos.registered_release("1.22.5")
         self.assertIsNotNone(release)
         assert release is not None
         source = release.get_sources()[0]
@@ -81,8 +81,8 @@ class ProjectLayoutTests(unittest.TestCase):
         self.assertEqual(
             source.urls,
             (
-                "https://distfiles.macports.org/kerberos5/krb5-1.22.3.tar.gz",
-                "https://kerberos.org/dist/krb5/1.22/krb5-1.22.3.tar.gz",
+                "https://distfiles.macports.org/kerberos5/krb5-1.22.5.tar.gz",
+                "https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz",
             ),
         )
 

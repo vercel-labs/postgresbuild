@@ -42,7 +42,9 @@ def test_v3_plan_is_deterministic_and_has_expected_graph() -> None:
     assert nodes[libxml["direct_dependencies"][0]]["package"] == "zlib"
     assert libxslt["direct_dependencies"] == [libxml["id"]]
     assert nodes[readline["direct_dependencies"][0]]["package"] == "ncurses"
-    assert first["resolved_packages"][VERSION]["openssl"]["version"] == "3.5.7"
+    assert (
+        first["resolved_packages"][VERSION]["openssl"]["version"] == "3.5.10"
+    )
 
 
 def test_registered_source_and_v3_cache_identity() -> None:
@@ -57,13 +59,13 @@ def test_registered_source_and_v3_cache_identity() -> None:
         "recipe": "postgresbuild.openssl:OpenSSL",
         "recipe_sha256": openssl["inputs"]["package"]["recipe_sha256"],
         "source_sha256": (
-            "a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8"
+            "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
         ),
         "source_url": (
             "https://github.com/openssl/openssl/releases/download/"
-            "openssl-3.5.7/openssl-3.5.7.tar.gz"
+            "openssl-3.5.10/openssl-3.5.10.tar.gz"
         ),
-        "version": "3.5.7",
+        "version": "3.5.10",
     }
 
 

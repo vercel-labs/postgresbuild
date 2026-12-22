@@ -26,7 +26,7 @@ class OpenSSL(UpdateableBundledCPackage):
         "type": "github-release",
         "repository": "openssl/openssl",
         "tag": "openssl-{version}",
-        "major": "3",
+        "major": "3.5",
     }
 
     @property
@@ -60,6 +60,6 @@ class OpenSSL(UpdateableBundledCPackage):
 
 
 OpenSSL(
-    "3.5.7",
-    sha256="a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8",
+    "3.5.10",
+    sha256="809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
 )

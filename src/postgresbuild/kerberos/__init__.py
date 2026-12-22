@@ -62,6 +62,6 @@ class Kerberos(UpdateableBundledCAutoconfPackage):
 
 
 Kerberos(
-    "1.22.3",
-    sha256="fe90af8441ad9fa9b064b8e53077cefb782a96f8a68276b031dc54af1789ff0b",
+    "1.22.5",
+    sha256="b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d",
 )

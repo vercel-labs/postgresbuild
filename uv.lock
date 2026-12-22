@@ -455,7 +455,7 @@ wheels = [
 [[package]]
 name = "ggbuild"
 version = "0.1.0"
-source = { git = "https://github.com/vercel-labs/ggbuild.git?rev=b67acdf0622894af84d29c17bf20e9753313a3be#b67acdf0622894af84d29c17bf20e9753313a3be" }
+source = { git = "https://github.com/vercel-labs/ggbuild.git?rev=a088776665a3a2ef982ce2dc83f40dd00879e7b4#a088776665a3a2ef982ce2dc83f40dd00879e7b4" }
 dependencies = [
     { name = "build" },
     { name = "defusedxml" },
@@ -1048,7 +1048,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.130,<1" },
-    { name = "ggbuild", git = "https://github.com/vercel-labs/ggbuild.git?rev=b67acdf0622894af84d29c17bf20e9753313a3be" },
+    { name = "ggbuild", git = "https://github.com/vercel-labs/ggbuild.git?rev=a088776665a3a2ef982ce2dc83f40dd00879e7b4" },
     { name = "httpx2", specifier = ">=2.16,<3" },
     { name = "pyjwt", extras = ["crypto"], specifier = ">=2.10,<3" },
     { name = "vercel", specifier = ">=0.12,<1" },

@@ -76,7 +76,7 @@ default-groups = ["dev"]
 index = [{ name = "pypi", url = "https://pypi.org/simple", default = true }]
 
 [tool.uv.sources]
-ggbuild = { git = "https://github.com/vercel-labs/ggbuild.git", rev = "b67acdf0622894af84d29c17bf20e9753313a3be" }
+ggbuild = { git = "https://github.com/vercel-labs/ggbuild.git", rev = "a088776665a3a2ef982ce2dc83f40dd00879e7b4" }
 
 [tool.ggbuild]
 root-recipe = "postgresbuild.postgresql:PostgreSQL"
